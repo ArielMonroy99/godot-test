@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cqow47bch5ocs"]
+
+[ext_resource type="Script" uid="uid://cmpk3fgf8q5en" path="res://Main.cs" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://c1twr2i6iwxt8" path="res://mob.tscn" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://fg6k85kg5qyx" path="res://player.tscn" id="3_lquwl"]
+
+[sub_resource type="Curve2D" id="Curve2D_7mycd"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1, -1, 0, 0, 0, 0, 477, 3, 0, 0, 0, 0, 480, 718, 0, 0, 0, 0, 2, 716, 0, 0, 0, 0, 1, -1)
+}
+point_count = 5
+
+[node name="Main" type="Node" unique_id=680199269]
+script = ExtResource("1_h2yge")
+MobScene = ExtResource("2_1bvp3")
+
+[node name="Player" parent="." unique_id=1416676598 instance=ExtResource("3_lquwl")]
+visible = false
+
+[node name="MobTimer" type="Timer" parent="." unique_id=1877625422]
+wait_time = 0.5
+
+[node name="ScoreTimer" type="Timer" parent="." unique_id=2030097329]
+
+[node name="StartTimer" type="Timer" parent="." unique_id=1476370262]
+wait_time = 2.0
+one_shot = true
+
+[node name="StartPosition" type="Marker2D" parent="." unique_id=1873022551]
+position = Vector2(240, 450)
+
+[node name="MabPath" type="Path2D" parent="." unique_id=97339434]
+curve = SubResource("Curve2D_7mycd")
+
+[node name="MobSpawnLocation" type="PathFollow2D" parent="MabPath" unique_id=1528085300]
+position = Vector2(1, -1)
+rotation = 0.008403164
+
+[connection signal="timeout" from="MobTimer" to="." method="OnMobTimerTimeout"]
+[connection signal="timeout" from="ScoreTimer" to="." method="OnScoreTimerTimeout"]
+[connection signal="timeout" from="StartTimer" to="." method="OnStartTimerTimeout"]
